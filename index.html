@@ -81,13 +81,11 @@
   }
 
   /* =========================================================
-     PANTALLA 1: PORTADA ENCUADRADA
+     PANTALLA 1: PORTADA INTERACTIVA
      ========================================================= */
   #pantalla-1 {
     position: relative;
     cursor: pointer;
-    align-items: center;
-    justify-content: center;
     background-color: var(--bg-canvas);
     overflow: hidden;
   }
@@ -99,47 +97,108 @@
     height: 100%;
     object-fit: cover;
     object-position: center center;
-    background-color: var(--bg-canvas);
     z-index: 1;
+    pointer-events: none;
   }
 
-  .overlay-entrada {
+  .escena-portada {
     position: relative;
     z-index: 2;
     width: 100%;
     height: 100%;
     min-height: 100dvh;
-    padding: 28px 22px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
+    padding: 16px 16px 0;
   }
 
-  .letras-entrada {
-    width: 78%;
-    max-width: 300px;
+  /* Globo + contenido flotando juntos de arriba a abajo */
+  .conjunto-globo-flotante {
+    position: relative;
+    z-index: 4;
+    width: 80%;
+    max-width: 325px;
+    margin-bottom: -44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: flotarSuave 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes flotarSuave {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .globo-pensamiento {
+    width: 100%;
     height: auto;
-    margin-top: auto;
-    margin-bottom: auto;
-    filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.2));
-    transition: transform 0.25s ease;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(29, 41, 53, 0.14));
   }
 
-  #pantalla-1:active .letras-entrada {
-    transform: scale(0.97);
+  /* Área interior del globo agrandada un 10% y desplazada hacia abajo */
+  .contenido-globo {
+    position: absolute;
+    top: 26%;
+    left: 23.5%;
+    width: 53%;
+    height: 33%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
+  .capa-globo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.95);
+    transition: opacity 0.85s ease, filter 0.85s ease, transform 0.85s ease;
+  }
+
+  .capa-globo.activa {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+
+  /* Perro parpadeando al ras del borde inferior */
+  .perro-portada {
+    position: relative;
+    z-index: 3;
+    width: 82%;
+    max-width: 330px;
+    height: auto;
+    display: block;
+    margin-bottom: 0;
+    pointer-events: none;
+  }
+
+  /* Cuadro indicativo encima de la imagen, en esquina inferior */
   .hint-tap {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 5;
     font-family: 'Fraunces', serif;
     font-weight: 600;
-    font-size: 12.5px;
-    letter-spacing: 0.4px;
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
     color: #ffffff;
-    background: rgba(37, 54, 74, 0.78);
-    padding: 7px 16px;
+    background: rgba(37, 54, 74, 0.86);
+    padding: 6px 13px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 12px rgba(29, 41, 53, 0.25);
+    pointer-events: none;
   }
 
   /* =========================================================
@@ -536,20 +595,45 @@
 <div class="app-shell">
 
   <!-- =========================================================
-       PANTALLA 1: PORTADA / BIENVENIDA
+       PANTALLA 1: PORTADA INTERACTIVA
        ========================================================= -->
   <section id="pantalla-1" class="pantalla activa" onclick="irAPantalla('pantalla-2')">
     <img
       class="fondo-entrada"
-      src="https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%209%402x.png"
+      src="https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2017%402x.png"
       alt="Fondo Catálogo de Grooming"
     >
-    <div class="overlay-entrada">
+
+    <div class="escena-portada">
+      <div class="conjunto-globo-flotante">
+        <img
+          class="globo-pensamiento"
+          src="https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2018%402x.png"
+          alt="Globo de pensamiento"
+        >
+        <div class="contenido-globo">
+          <img
+            id="globo-implementos"
+            class="capa-globo activa"
+            src="https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2012%402x.png"
+            alt="Implementos de peluquería"
+          >
+          <img
+            id="globo-texto"
+            class="capa-globo"
+            src="https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2011%402x.png"
+            alt="Catálogo de grooming"
+          >
+        </div>
+      </div>
+
       <img
-        class="letras-entrada"
-        src="https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2010%402x.png"
-        alt="Catálogo de grooming"
+        id="perro-parpadeo"
+        class="perro-portada"
+        src="https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2014%402x.png"
+        alt="Perro parpadeando"
       >
+
       <div class="hint-tap">Toca la pantalla para entrar</div>
     </div>
   </section>
@@ -910,6 +994,59 @@
       });
     }, 300);
   }
+
+  /* =========================================================
+     ANIMACIONES DE PORTADA: PARPADEO DEL PERRO + DIFUSIÓN EN GLOBO
+     ========================================================= */
+  (function iniciarAnimacionesPortada() {
+    const imgPerro = document.getElementById('perro-parpadeo');
+    const imgImplementos = document.getElementById('globo-implementos');
+    const imgTexto = document.getElementById('globo-texto');
+
+    const framesParpadeo = [
+      'https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2014%402x.png', // abierto
+      'https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2015%402x.png', // medio cerrar
+      'https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2016%402x.png', // cerrado
+      'https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2015%402x.png', // medio cerrar
+      'https://raw.githubusercontent.com/Zeniwu/Catalogo-Bryan/refs/heads/main/Recurso%2014%402x.png'  // abierto
+    ];
+
+    framesParpadeo.forEach(src => {
+      const pre = new Image();
+      pre.src = src;
+    });
+
+    function ejecutarParpadeo() {
+      if (!imgPerro) return;
+      const pasos = [
+        { idx: 1, delay: 0 },
+        { idx: 2, delay: 95 },
+        { idx: 3, delay: 230 },
+        { idx: 4, delay: 325 }
+      ];
+
+      pasos.forEach(paso => {
+        setTimeout(() => {
+          imgPerro.src = framesParpadeo[paso.idx];
+        }, paso.delay);
+      });
+    }
+
+    setInterval(ejecutarParpadeo, 3600);
+
+    let mostrandoTexto = false;
+    setInterval(() => {
+      if (!imgImplementos || !imgTexto) return;
+      mostrandoTexto = !mostrandoTexto;
+      if (mostrandoTexto) {
+        imgImplementos.classList.remove('activa');
+        imgTexto.classList.add('activa');
+      } else {
+        imgTexto.classList.remove('activa');
+        imgImplementos.classList.add('activa');
+      }
+    }, 3200);
+  })();
 </script>
 
 </body>
